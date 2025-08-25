@@ -11,6 +11,7 @@ import ru.gb.springdemo.repository.ReaderRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Optional;
 
 @Service
 public class IssuerService {
@@ -29,10 +30,10 @@ public class IssuerService {
     }
 
     public Issue issue(IssueRequest request) {
-        if (bookRepository.getBookById(request.getBookId()) == null) {
+        if (!bookRepository.existsById(request.getBookId())) {
             throw new NoSuchElementException("Не найдена книга с идентификатором \"" + request.getBookId() + "\"");
         }
-        if (readerRepository.getReaderById(request.getReaderId()) == null) {
+        if (!readerRepository.existsById(request.getReaderId())) {
             throw new NoSuchElementException("Не найден читатель с идентификатором \"" + request.getReaderId() + "\"");
         }
 
@@ -42,8 +43,7 @@ public class IssuerService {
         }
 
         Issue issue = new Issue(request.getBookId(), request.getReaderId());
-        issueRepository.save(issue);
-        return issue;
+        return issueRepository.save(issue);
     }
 
     public Issue getIssueById(long id) {
@@ -55,6 +55,7 @@ public class IssuerService {
                 .orElseThrow(() -> new NoSuchElementException("Не найдена выдача с идентификатором \"" + issueId + "\""));
 
         issue.setReturnedAt(LocalDateTime.now());
+        issueRepository.save(issue);
     }
 
     public List<Issue> getIssuesByReaderId(long readerId) {

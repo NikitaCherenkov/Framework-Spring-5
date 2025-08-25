@@ -1,22 +1,38 @@
 package ru.gb.springdemo.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "books")
 public class Book {
 
-    public static long sequence = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    private final long id;
-    private final String name;
+    @Column(name = "name")
+    private String name;
+
+    public Book() {
+    }
 
     public Book(String name) {
-        this.id = sequence++;
         this.name = name;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }

@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.*;
 import ru.gb.springdemo.model.Book;
 import ru.gb.springdemo.repository.BookRepository;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/book")
 public class BookController {
@@ -18,20 +20,19 @@ public class BookController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Book> getBook(@PathVariable long id) {
-        Book book = bookRepository.getBookById(id);
-        if (book == null) {
+        Optional<Book> book = bookRepository.findById(id);
+        if (book.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(book);
+        return ResponseEntity.ok(book.get());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBook(@PathVariable long id) {
-        Book book = bookRepository.getBookById(id);
-        if (book == null) {
+        if (!bookRepository.existsById(id)) {
             return ResponseEntity.notFound().build();
         }
-        bookRepository.deleteBook(id);
+        bookRepository.deleteById(id);
         return ResponseEntity.ok().build();
     }
 

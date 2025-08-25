@@ -28,28 +28,28 @@ public class UIController {
 
     @GetMapping("/ui/books")
     public String booksPage(Model model) {
-        List<Book> books = bookRepository.getAllBooks();
+        List<Book> books = bookRepository.findAll();
         model.addAttribute("books", books);
         return "books";
     }
 
     @GetMapping("/ui/reader")
     public String readersPage(Model model) {
-        List<Reader> readers = readerRepository.getAllReaders();
+        List<Reader> readers = readerRepository.findAll();
         model.addAttribute("readers", readers);
         return "readers";
     }
 
     @GetMapping("/ui/issues")
     public String issuesPage(Model model) {
-        List<Issue> issues = issueRepository.getAllIssues();
+        List<Issue> issues = issueRepository.findAll();
         model.addAttribute("issues", issues);
         return "issues";
     }
 
     @GetMapping("/ui/reader/{id}")
     public String readerIssuesPage(@PathVariable long id, Model model) {
-        Reader reader = readerRepository.getReaderById(id);
+        Reader reader = readerRepository.findById(id).orElse(null);
         if (reader == null) {
             return "redirect:/ui/reader";
         }

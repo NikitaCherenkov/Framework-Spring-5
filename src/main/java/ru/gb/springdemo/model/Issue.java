@@ -1,50 +1,67 @@
 package ru.gb.springdemo.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-/**
- * Запись о факте выдачи книги (в БД)
- */
+@Entity
+@Table(name = "issues")
 public class Issue {
 
-    public static long sequence = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    private final long id;
-    private final long bookId;
-    private final long readerId;
+    @Column(name = "book_id")
+    private Long bookId;
 
-    /**
-     * Дата выдачи
-     */
-    private final LocalDateTime issuedAt;
+    @Column(name = "reader_id")
+    private Long readerId;
 
-    /**
-     * Дата возврата
-     */
+    @Column(name = "issued_at")
+    private LocalDateTime issuedAt;
+
+    @Column(name = "returned_at")
     private LocalDateTime returnedAt;
 
-    public Issue(long bookId, long readerId) {
-        this.id = sequence++;
+    public Issue() {
+    }
+
+    public Issue(Long bookId, Long readerId) {
         this.bookId = bookId;
         this.readerId = readerId;
         this.issuedAt = LocalDateTime.now();
-        this.returnedAt = null;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public long getBookId() {
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getBookId() {
         return bookId;
     }
 
-    public long getReaderId() {
+    public void setBookId(Long bookId) {
+        this.bookId = bookId;
+    }
+
+    public Long getReaderId() {
         return readerId;
+    }
+
+    public void setReaderId(Long readerId) {
+        this.readerId = readerId;
     }
 
     public LocalDateTime getIssuedAt() {
         return issuedAt;
+    }
+
+    public void setIssuedAt(LocalDateTime issuedAt) {
+        this.issuedAt = issuedAt;
     }
 
     public LocalDateTime getReturnedAt() {

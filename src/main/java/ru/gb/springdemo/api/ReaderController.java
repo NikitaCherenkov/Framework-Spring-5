@@ -9,6 +9,7 @@ import ru.gb.springdemo.repository.ReaderRepository;
 import ru.gb.springdemo.service.IssuerService;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/reader")
@@ -24,20 +25,19 @@ public class ReaderController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Reader> getReader(@PathVariable long id) {
-        Reader reader = readerRepository.getReaderById(id);
-        if (reader == null) {
+        Optional<Reader> reader = readerRepository.findById(id);
+        if (reader.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(reader);
+        return ResponseEntity.ok(reader.get());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteReader(@PathVariable long id) {
-        Reader reader = readerRepository.getReaderById(id);
-        if (reader == null) {
+        if (!readerRepository.existsById(id)) {
             return ResponseEntity.notFound().build();
         }
-        readerRepository.deleteReader(id);
+        readerRepository.deleteById(id);
         return ResponseEntity.ok().build();
     }
 
@@ -50,7 +50,7 @@ public class ReaderController {
 
     @GetMapping("/{id}/issue")
     public ResponseEntity<List<Issue>> getReaderIssues(@PathVariable long id) {
-        if (readerRepository.getReaderById(id) == null) {
+        if (!readerRepository.existsById(id)) {
             return ResponseEntity.notFound().build();
         }
         List<Issue> issues = issuerService.getIssuesByReaderId(id);
