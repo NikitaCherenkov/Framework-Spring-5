@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reader Issues</title>
+</head>
+<body>
+<h1 th:text="'Reader: ' + ${reader.name}"></h1>
+<h2>Active Issues</h2>
+<table th:if="${not issues.empty}">
+    <tr>
+        <th>Book ID</th>
+        <th>Issued At</th>
+    </tr>
+    <tr th:each="issue : ${issues}">
+        <td th:text="${issue.bookId}"></td>
+        <td th:text="${issue.issuedAt}"></td>
+    </tr>
+</table>
+<p th:if="${issues.empty}">No active issues</p>
+</body>
+</html>

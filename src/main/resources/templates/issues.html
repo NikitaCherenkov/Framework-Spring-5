@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Issues</title>
+</head>
+<body>
+<h1>Issues</h1>
+<table>
+    <tr>
+        <th>Book ID</th>
+        <th>Reader ID</th>
+        <th>Issued At</th>
+        <th>Returned At</th>
+    </tr>
+    <tr th:each="issue : ${issues}">
+        <td th:text="${issue.bookId}"></td>
+        <td th:text="${issue.readerId}"></td>
+        <td th:text="${issue.issuedAt}"></td>
+        <td th:text="${issue.returnedAt}"></td>
+    </tr>
+</table>
+</body>
+</html>
